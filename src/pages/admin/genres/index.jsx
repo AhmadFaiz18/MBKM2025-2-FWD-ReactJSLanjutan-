@@ -1,25 +1,34 @@
 import { useEffect, useState } from "react";
-import { getGenres } from "../../../_services/genres";
+import { deleteGenres, getGenres } from "../../../_services/genres";
 import { Link } from "react-router-dom";
 
 export default function AdminGenres() {
   const [genres, setGenres] = useState([]);
+  const [openDropdownId, setOpenDropdownId] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        const res = await getGenres();
-
-        // support berbagai bentuk response
-        setGenres(res?.data ?? res ?? []);
-      } catch (error) {
-        console.error("Failed to fetch genres:", error);
-        setGenres([]);
-      }
+      const genresData = await getGenres();
+      setGenres(genresData);
     };
 
     fetchData();
   }, []);
+
+  const toggleDropdown = (id) => {
+    setOpenDropdownId(openDropdownId === id ? null : id);
+  };
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Apakah kamu yakin ingin menghapus genre ini ?"
+    );
+
+    if (confirmDelete) {
+      await deleteGenres(id);
+      setGenres(genres.filter((genre) => genre.id !== id));
+    }
+  };
 
   return (
     <>
@@ -58,7 +67,7 @@ export default function AdminGenres() {
                   <input
                     type="text"
                     id="simple-search"
-                    placeholder="Search genres..."
+                    placeholder="Search genre..."
                     className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
                     focus:ring-indigo-500 focus:border-indigo-500 block w-full pl-10 p-2 
                     dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 
@@ -69,7 +78,7 @@ export default function AdminGenres() {
             </div>
 
             {/* BUTTON */}
-            <div className="w-full md:w-auto flex justify-end">
+            <div className="w-full md:w-auto flex flex-col md:flex-row space-y-2 md:space-y-0 items-stretch md:items-center justify-end md:space-x-3 flex-shrink-0">
               <Link
                 to="/admin/genres/create"
                 className="flex items-center justify-center text-white bg-indigo-700 
@@ -106,6 +115,9 @@ export default function AdminGenres() {
                   <th className="px-4 py-3">Description</th>
                   <th className="px-4 py-3">Created At</th>
                   <th className="px-4 py-3">Updated At</th>
+                  <th className="px-4 py-3">
+                    <span className="sr-only">Actions</span>
+                  </th>
                 </tr>
               </thead>
 
@@ -115,7 +127,7 @@ export default function AdminGenres() {
                   genres.map((genre) => (
                     <tr
                       key={genre.id}
-                      className="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition"
+                      className="border-b dark:border-gray-700"
                     >
                       <td className="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white">
                         {genre.name}
@@ -136,12 +148,60 @@ export default function AdminGenres() {
                           ? new Date(genre.updated_at).toLocaleString("id-ID")
                           : "-"}
                       </td>
+
+                      <td className="px-4 py-3 flex items-center justify-end relative">
+                        <button
+                          id={`dropdown-button-${genre.id}`}
+                          onClick={() => toggleDropdown(genre.id)}
+                          className="inline-flex items-center p-0.5 text-sm font-medium text-center text-gray-500 hover:text-gray-800 rounded-lg focus:outline-none dark:text-gray-400 dark:hover:text-gray-100"
+                          type="button"
+                        >
+                          <svg
+                            className="w-5 h-5"
+                            aria-hidden="true"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path d="M6 10a2 2 0 11-4 0 2 2 0 014 0zM12 10a2 2 0 11-4 0 2 2 0 014 0zM16 12a2 2 0 100-4 2 2 0 000 4z" />
+                          </svg>
+                        </button>
+
+                        {openDropdownId === genre.id && (
+                          <div
+                            className="absolute right-0 mt-2 z-10 w-44 bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600"
+                            style={{ top: "100%", right: "0" }}
+                          >
+                            <ul
+                              className="py-1 text-sm text-gray-700 dark:text-gray-200"
+                              aria-labelledby={`dropdown-button-${genre.id}`}
+                            >
+                              <li>
+                                <Link
+                                  to={`/admin/genres/edit/${genre.id}`}
+                                  className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                                >
+                                  Edit
+                                </Link>
+                              </li>
+                            </ul>
+
+                            <div className="py-1">
+                              <button
+                                onClick={() => handleDelete(genre.id)}
+                                className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
                     <td
-                      colSpan={4}
+                      colSpan={5}
                       className="text-center py-6 text-gray-500"
                     >
                       Data tidak ditemukan
@@ -154,15 +214,17 @@ export default function AdminGenres() {
           </div>
 
           {/* FOOTER */}
-          <div className="flex justify-between items-center p-4 border-t dark:border-gray-700">
-
-            <span className="text-sm text-gray-500 dark:text-gray-400">
-              Total Genres:
+          <nav
+            className="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0 p-4"
+            aria-label="Table navigation"
+          >
+            <span className="text-sm font-normal text-gray-500 dark:text-gray-400">
+              Total Genres :
               <span className="font-semibold text-gray-900 dark:text-white ml-1">
                 {genres.length}
               </span>
             </span>
-          </div>
+          </nav>
         </div>
       </section>
     </>

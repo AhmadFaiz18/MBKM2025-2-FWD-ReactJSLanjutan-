@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAuthors } from "../../../_services/authors";
+import { deleteAuthors, getAuthors } from "../../../_services/authors";
 import { Link } from "react-router-dom";
 
 export default function AdminAuthors() {
@@ -26,6 +26,18 @@ export default function AdminAuthors() {
     setOpenDropdownId(openDropdownId === id ? null : id);
   };
 
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Apakah kamu yakin ingin menghapus author ini ?"
+    );
+
+    if (confirmDelete) {
+      await deleteAuthors(id);
+
+      setAuthors(authors.filter((author) => author.id !== id));
+    }
+  };
+
   return (
     <>
       <section className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
@@ -33,7 +45,7 @@ export default function AdminAuthors() {
 
           {/* HEADER */}
           <div className="flex flex-col md:flex-row items-center justify-between space-y-3 md:space-y-0 md:space-x-4 p-4">
-            
+
             {/* SEARCH */}
             <div className="w-full md:w-1/2">
               <form className="flex items-center">
@@ -189,6 +201,7 @@ export default function AdminAuthors() {
 
                             <div className="py-1">
                               <button
+                                onClick={() => handleDelete(author.id)}
                                 className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                               >
                                 Delete
