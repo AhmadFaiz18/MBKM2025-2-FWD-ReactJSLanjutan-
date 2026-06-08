@@ -43,10 +43,18 @@ export default function Login() {
   };
 
   useEffect(() => {
-    if (token && decodeData?.succes) {
-      navigate("/admin");
-    }
-  }, [token, decodeData?.succes]);
+  if (token && decodeData?.succes) {
+    const user = JSON.parse(
+      localStorage.getItem("userInfo")
+    );
+
+    navigate(
+      user.role === "admin"
+        ? "/admin"
+        : "/"
+    );
+  }
+}, [token, decodeData?.succes, navigate]);
 
   return (
     <section className="bg-gray-50 dark:bg-gray-900">

@@ -50,3 +50,8 @@ export const useDecodeToken = (token) => {
     data: decodeToken,
   };
 };
+
+export const logout = () => {
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("userInfo");
+};
