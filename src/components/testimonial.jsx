@@ -1,45 +1,76 @@
 export default function Testimonial() {
   return (
-    <>
-      <section className="bg-white dark:bg-gray-900">
-        <div className="max-w-screen-xl px-4 py-8 mx-auto text-center lg:py-16 lg:px-6">
-          <figure className="max-w-screen-md mx-auto">
-            <svg
-              className="h-12 mx-auto mb-3 text-gray-400 dark:text-gray-600"
-              viewBox="0 0 24 2 7"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M14.017 18L14.017 10.609C14.017 4.905 17.748 1.039 23 0L23.995 2.151C21.563 3.068 20 5.789 20 8H24V18H14.017ZM0 18V10.609C0 4.905 3.748 1.038 9 0L9.996 2.151C7.563 3.068 6 5.789 6 8H9.983L9.983 18L0 18Z"
-                fill="currentColor"
-              />
-            </svg>
-            <blockquote>
-              <p className="text-2xl font-medium text-gray-900 dark:text-white">
-                "Flowbite is just awesome. It contains tons of predesigned
-                components and pages starting from login screen to complex
-                dashboard. Perfect choice for your next SaaS application."
-              </p>
-            </blockquote>
-            <figcaption className="flex items-center justify-center mt-6 space-x-3">
+    <section className="bg-gradient-to-br from-white via-indigo-50 to-purple-50 py-20">
+      <div className="max-w-screen-xl mx-auto px-4 text-center">
+
+        <h2 className="text-4xl font-extrabold text-gray-900">
+          💬 Testimoni Pembaca
+        </h2>
+        <p className="text-gray-500 mt-3 mb-12">
+          Apa kata mereka tentang pengalaman menggunakan BookSales
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-8">
+
+          {/* CARD 1 */}
+          <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+            <div className="text-yellow-400 mb-3">⭐⭐⭐⭐⭐</div>
+            <p className="text-gray-600 mb-6">
+              “Sangat membantu untuk cari buku IT dan pengembangan diri. UI-nya simple dan enak dipakai.”
+            </p>
+            <div className="flex items-center gap-3 justify-center">
               <img
-                className="w-6 h-6 rounded-full"
-                src="https://flowbite.s3.amazonaws.com/blocks/marketing-ui/avatars/michael-gouch.png"
-                alt="profile picture"
+                src="https://i.pravatar.cc/100?img=15"
+                className="w-10 h-10 rounded-full"
+                alt="user"
               />
-              <div className="flex items-center divide-x-2 divide-gray-500 dark:divide-gray-700">
-                <div className="pr-3 font-medium text-gray-900 dark:text-white">
-                  Micheal Gough
-                </div>
-                <div className="pl-3 text-sm font-light text-gray-500 dark:text-gray-400">
-                  CEO at Google
-                </div>
+              <div className="text-left">
+                <div className="font-semibold">Ahmad Faiz</div>
+                <div className="text-sm text-gray-500">Mahasiswa TI</div>
               </div>
-            </figcaption>
-          </figure>
+            </div>
+          </div>
+
+          {/* CARD 2 (highlight) */}
+          <div className="bg-white rounded-2xl shadow-xl p-6 border-2 border-indigo-300 scale-105">
+            <div className="text-yellow-400 mb-3">⭐⭐⭐⭐⭐</div>
+            <p className="text-gray-600 mb-6">
+              “BookSales bikin saya gampang cari buku favorit. Koleksinya lengkap dan tampilannya modern banget.”
+            </p>
+            <div className="flex items-center gap-3 justify-center">
+              <img
+                src="https://i.pravatar.cc/100?img=32"
+                className="w-10 h-10 rounded-full"
+                alt="user"
+              />
+              <div className="text-left">
+                <div className="font-semibold">Rizky Pratama</div>
+                <div className="text-sm text-gray-500">Frontend Developer</div>
+              </div>
+            </div>
+          </div>
+
+          {/* CARD 3 */}
+          <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+            <div className="text-yellow-400 mb-3">⭐⭐⭐⭐⭐</div>
+            <p className="text-gray-600 mb-6">
+              “Rekomendasi bukunya relevan banget. Jadi lebih hemat waktu cari bacaan.”
+            </p>
+            <div className="flex items-center gap-3 justify-center">
+              <img
+                src="https://i.pravatar.cc/100?img=47"
+                className="w-10 h-10 rounded-full"
+                alt="user"
+              />
+              <div className="text-left">
+                <div className="font-semibold">Siti Nurhaliza</div>
+                <div className="text-sm text-gray-500">Book Lover</div>
+              </div>
+            </div>
+          </div>
+
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

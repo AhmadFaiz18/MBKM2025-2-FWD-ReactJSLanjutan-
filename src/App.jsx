@@ -16,6 +16,8 @@ import BookEdit from "./pages/admin/books/edit";
 import ShowBook from "./pages/public/books/show";
 import GenreEdit from "./pages/admin/genres/edit";
 import AuthorEdit from "./pages/admin/authors/edit";
+import About from "./pages/public/about";
+import Layanan from "./pages/public/layanan";
 
 function App() {
   return (
@@ -30,6 +32,10 @@ function App() {
               <Route index element={<Books/>} />
               <Route path="show/:id" element={<ShowBook />} />
             </Route>
+
+            <Route path="about" element={<About />} />
+            <Route path="layanan" element={<Layanan />} />
+
           </Route>
 
           {/* Auth Routes */}
@@ -60,7 +66,6 @@ function App() {
               <Route path="edit/:id" element={<AuthorEdit/>} />
             </Route>
 
-            
           </Route>
         </Routes>
       </BrowserRouter>
